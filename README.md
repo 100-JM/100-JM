@@ -1,6 +1,8 @@
 ## 백지명 (Jimyeong Baek)
 
-**AI Infrastructure Engineer** — GPU serving on Kubernetes, LLM inference runtimes, and MLPerf Inference benchmarking.
+**AI Infrastructure Engineer** · Kubernetes, GPU clusters, and LLM inference
+
+I run inference workloads on NVIDIA B300 GPUs and benchmark them with MLPerf Inference. Many of my open source contributions start with a failed deployment, a stalled job, or a benchmark score that doesn't add up.
 
 <p>
   <img src="https://img.shields.io/badge/Kubernetes-326CE5?style=flat&logo=kubernetes&logoColor=white" alt="Kubernetes">
@@ -13,41 +15,35 @@
   <img src="https://img.shields.io/badge/Ansible-EE0000?style=flat&logo=ansible&logoColor=white" alt="Ansible">
 </p>
 
-Most of my day job lives in private repositories, so this page tracks what I have been able to contribute upstream.
-
 ### Upstream contributions
 
-**7 merged · 10 in review** — NVIDIA (TensorRT-LLM · DeepOps · GPU Operator) · Kubeflow (Trainer · Katib) · MLCommons Inference · vLLM · Triton Inference Server
+**8 merged PRs · 1 co-authored contribution · 12 open PRs**
 
-**Merged**
+#### Merged
 
-| | | |
-|---|---|---|
-| [kubeflow/trainer#4159](https://github.com/kubeflow/trainer/pull/4159) | Do not panic on a nil `numProcPerNode` in the Flux runtime plugin | |
-| [NVIDIA/TensorRT-LLM#18865](https://github.com/NVIDIA/TensorRT-LLM/pull/18865) | Warn when a tool parser detects markup but extracts no tool calls | a silently dropped tool call now leaves a diagnostic naming the configured parser |
-| [NVIDIA/TensorRT-LLM#18856](https://github.com/NVIDIA/TensorRT-LLM/pull/18856) | Cover `/v1/responses` in per-request perf metrics tests | closed the regression gap left by an earlier fix |
-| [NVIDIA/deepops#1397](https://github.com/NVIDIA/deepops/pull/1397) | Run `nvidia-smi` tasks outside the ssh cgroup | GPU tasks no longer die with the login session that started them |
-| [NVIDIA/deepops#1394](https://github.com/NVIDIA/deepops/pull/1394) | Do not replace the DCGM that DGX OS already ships | |
-| [NVIDIA/deepops#1390](https://github.com/NVIDIA/deepops/pull/1390) | Prefer in-tree `nvidia_peermem` over legacy `nv_peer_mem` | |
-| [NVIDIA/deepops#1389](https://github.com/NVIDIA/deepops/pull/1389) | Use `ssh.service` on Debian-family when hiding GPUs from login shells | |
+| Project | What changed |
+| --- | --- |
+| **Kubeflow Trainer** | Stopped MPI from launching an [extra worker](https://github.com/kubeflow/trainer/pull/4045) when `numNodes: 1` includes the launcher. Made Flux [default to one task per node](https://github.com/kubeflow/trainer/pull/4159) when the setting is missing. |
+| **NVIDIA TensorRT-LLM** | Added a [warning for unparsed tool calls](https://github.com/NVIDIA/TensorRT-LLM/pull/18865) and [regression tests for request metrics](https://github.com/NVIDIA/TensorRT-LLM/pull/18856) on streaming and non-streaming `/v1/responses` requests. |
+| **NVIDIA DeepOps · Slurm** | Fixed Slurm setup so [login restrictions](https://github.com/NVIDIA/deepops/pull/1397) no longer block GPU checks. Corrected [SSH service selection](https://github.com/NVIDIA/deepops/pull/1389) on Debian and Ubuntu. |
+| **NVIDIA DeepOps · DGX** | Prevented [DCGM downgrades](https://github.com/NVIDIA/deepops/pull/1394) on DGX OS and made installation prefer the [peer memory module bundled with the driver](https://github.com/NVIDIA/deepops/pull/1390). |
 
-**In review**
+**vLLM · Co-author** — My [CUDA build tests](https://github.com/vllm-project/vllm/pull/56582) were merged as part of [#66095](https://github.com/vllm-project/vllm/pull/66095). They catch cases where requesting `10.0a` or `10.0f` alongside `10.0` drops the plain target from the build.
 
-| | | |
-|---|---|---|
-| [triton-inference-server/server#8995](https://github.com/triton-inference-server/server/pull/8995) | Fix `avg_time_queue_us` under-reporting queue time in the k8s-onprem autoscaling rule | |
-| [vllm-project/vllm#56582](https://github.com/vllm-project/vllm/pull/56582) | Keep a plain CUDA arch requested alongside its `a`/`f` variant | `sm_100a`-only kernels failed to load on B300 (CC 10.3) |
-| [NVIDIA/gpu-operator#2870](https://github.com/NVIDIA/gpu-operator/pull/2870) | Configurable ServiceAccount for the DCGM Exporter | lets IRSA / Workload Identity bind to the operator-managed exporter |
-| [mlcommons/inference#2668](https://github.com/mlcommons/inference/pull/2668) | Bound and pre-load the DeepSeek-R1 LiveCodeBench grader workers | a grader that OOM-died was scoring its own failure as a wrong answer |
-| [mlcommons/inference#2669](https://github.com/mlcommons/inference/pull/2669) | Pin `anthropic<1.0` in the DeepSeek-R1 evaluation requirements | |
-| [mlcommons/inference#2670](https://github.com/mlcommons/inference/pull/2670) | Fix the llama3.1-8b Offline vLLM SUT on current vLLM | |
-| [mlcommons/inference#2671](https://github.com/mlcommons/inference/pull/2671) | Make the llama3.1-8b run scripts and README accuracy flow runnable | |
-| [mlcommons/inference#2672](https://github.com/mlcommons/inference/pull/2672) | Default `--audit-conf` to `audit.config` in the reference entry points | |
-| [kubeflow/trainer#4045](https://github.com/kubeflow/trainer/pull/4045) | Do not allocate a worker when `runLauncherAsNode` is set | |
-| [kubeflow/katib#2720](https://github.com/kubeflow/katib/pull/2720) | Keep the skopt suggestion service from stalling and OOMing | |
+#### Open pull requests
+
+| Project | Proposed changes |
+| --- | --- |
+| **NVIDIA GPU Operator** | Let the DCGM Exporter [use an existing Kubernetes ServiceAccount](https://github.com/NVIDIA/gpu-operator/pull/2870) while leaving its ownership and lifecycle with the user. |
+| **Kubeflow Katib** | [Limit CPU threads and adjust memory limits](https://github.com/kubeflow/katib/pull/2720) to keep Bayesian optimization trials running on many-core hosts. |
+| **Triton Inference Server** | [Calculate average queue time across requests](https://github.com/triton-inference-server/server/pull/8995) so idle models don't dilute the autoscaling signal. |
+| **MLPerf Inference · DeepSeek-R1** | [Bound grader concurrency and surface evaluation failures](https://github.com/mlcommons/inference/pull/2668) so they don't count as wrong answers. [Pin a compatible SDK](https://github.com/mlcommons/inference/pull/2669) for LiveCodeBench. |
+| **MLPerf Inference · Llama 3.1 8B** | [Update vLLM inputs and stop on worker failure](https://github.com/mlcommons/inference/pull/2670). Fix [run scripts and accuracy evaluation instructions](https://github.com/mlcommons/inference/pull/2671). |
+| **MLPerf Inference · Compliance** | Align the [default audit filename](https://github.com/mlcommons/inference/pull/2672) with the documented procedure so LoadGen picks up the audit settings. |
+| **MLPerf Inference v6.1 · NVIDIA harness** | Handle [concurrent audit cleanup](https://github.com/mlcommons/inference_results_v6.1/pull/6), select [LoadGen rules for the installed round](https://github.com/mlcommons/inference_results_v6.1/pull/7), respect the [configured tokenizer path](https://github.com/mlcommons/inference_results_v6.1/pull/8), and [wait for pending requests to cancel at shutdown](https://github.com/mlcommons/inference_results_v6.1/pull/9). |
 
 ### What I work on
 
-- **GPU serving on Kubernetes** — operators, autoscaling (KEDA), multi-instance GPU, DCGM metrics
-- **LLM inference runtimes** — TensorRT-LLM and vLLM, quantization (FP8 / NVFP4), disaggregated serving
+- **GPU serving on Kubernetes** — operators, KEDA autoscaling, GPU partitioning with MIG, and DCGM metrics
+- **LLM inference** — TensorRT-LLM, vLLM, FP8 and NVFP4 quantization, and disaggregated serving
 - **MLPerf Inference** — benchmarking and submission pipelines on NVIDIA B300
