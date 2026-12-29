@@ -17,12 +17,13 @@ I run inference workloads on NVIDIA B300 GPUs and benchmark them with MLPerf Inf
 
 ### Upstream contributions
 
-**8 merged PRs · 1 co-authored contribution · 12 open PRs**
+**9 merged PRs · 1 co-authored contribution · 14 open PRs**
 
 #### Merged
 
 | Project | What changed |
 | --- | --- |
+| **HAMi-DRA** | Fixed [GPU usage reporting](https://github.com/Project-HAMi/HAMi-DRA/pull/292) so node and pod metrics distinguish GPUs that share a device name across different resource pools. |
 | **Kubeflow Trainer** | Stopped MPI from launching an [extra worker](https://github.com/kubeflow/trainer/pull/4045) when `numNodes: 1` includes the launcher. Made Flux [default to one task per node](https://github.com/kubeflow/trainer/pull/4159) when the setting is missing. |
 | **NVIDIA TensorRT-LLM** | Added a [warning for unparsed tool calls](https://github.com/NVIDIA/TensorRT-LLM/pull/18865) and [regression tests for request metrics](https://github.com/NVIDIA/TensorRT-LLM/pull/18856) on streaming and non-streaming `/v1/responses` requests. |
 | **NVIDIA DeepOps · Slurm** | Fixed Slurm setup so [login restrictions](https://github.com/NVIDIA/deepops/pull/1397) no longer block GPU checks. Corrected [SSH service selection](https://github.com/NVIDIA/deepops/pull/1389) on Debian and Ubuntu. |
@@ -34,6 +35,7 @@ I run inference workloads on NVIDIA B300 GPUs and benchmark them with MLPerf Inf
 
 | Project | Proposed changes |
 | --- | --- |
+| **NVIDIA DeepOps · Ansible** | [Check installed Galaxy roles and collections](https://github.com/NVIDIA/deepops/pull/1511) against pinned versions during preflight and CI. [Verify offline collection archives](https://github.com/NVIDIA/deepops/pull/1512) against trusted SHA-256 checksums before installation. |
 | **NVIDIA GPU Operator** | Let the DCGM Exporter [use an existing Kubernetes ServiceAccount](https://github.com/NVIDIA/gpu-operator/pull/2870) while leaving its ownership and lifecycle with the user. |
 | **Kubeflow Katib** | [Limit CPU threads and adjust memory limits](https://github.com/kubeflow/katib/pull/2720) to keep Bayesian optimization trials running on many-core hosts. |
 | **Triton Inference Server** | [Calculate average queue time across requests](https://github.com/triton-inference-server/server/pull/8995) so idle models don't dilute the autoscaling signal. |
